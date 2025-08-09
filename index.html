@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login Page with Ad Space</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom right, #e0eafc, #cfdef3);
+    min-height: 100vh;
+    animation: fadeIn 1s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .container {
+    display: flex;
+    flex-wrap: wrap;
+    height: 100vh;
+  }
+
+  .main-content {
+    flex: 0 0 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .ad-space {
+    flex: 0 0 20%;
+    background-color: #fff3e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-left: 2px solid #ccc;
+    padding: 10px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: #444;
+  }
+
+  @media(max-width: 768px) {
+    .main-content, .ad-space {
+      flex: 0 0 100%;
+      border-left: none;
+      border-top: 2px solid #ccc;
+    }
+  }
+
+  h1 {
+    color: #1976D2;
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .login-buttons button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    background-color: #1976D2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.3s;
+  }
+
+  .login-buttons button:hover {
+    background-color: #1565C0;
+    transform: scale(1.05);
+  }
+
+  /* Modal styles */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  .modal-content {
+    background-color: #fff;
+    margin: 10% auto;
+    padding: 20px;
+    border-radius: 8px;
+    width: 80%;
+    max-width: 400px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    animation: scaleUp 0.3s ease-in-out;
+  }
+
+  @keyframes scaleUp {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-content h3 {
+    margin-top: 0;
+    color: #1976D2;
+    text-align: center;
+  }
+
+  .modal-content input {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+
+  .modal-content button {
+    width: 100%;
+    padding: 10px;
+    background-color: #1976D2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .close {
+    float: right;
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #999;
+  }
+
+  .close:hover {
+    color: #000;
+  }
+
+  .section-box {
+    background-color: white;
+    padding: 20px;
+    margin: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    animation: fadeIn 0.5s ease-in-out;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  a {
+    color: #1976D2;
+    text-decoration: none;
+    font-weight: bold;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="main-content">
+    <h1>Welcome</h1>
+    <div class="login-buttons" id="login-buttons">
+      <button onclick="openModal('studentModal')">Student Login</button>
+      <button onclick="openModal('driverModal')">Driver Login</button>
+      <button onclick="openModal('adminModal')">Admin Login</button>
+    </div>
+
+    <!-- Student Section -->
+    <div id="student-content" class="hidden section-box">
+      <h2>Welcome, Student!</h2>
+      <p>You have successfully logged in as a student.</p>
+      <p><a href="Uber7.html" target="_blank">Go to MAP Page</a></p>
+    </div>
+
+    <!-- Driver Section -->
+    <div id="driver-content" class="hidden section-box">
+      <h2>Welcome, Driver!</h2>
+      <p>You have successfully logged in as a driver.</p>
+      <p><a href="simulate.html" target="_blank">Go to Driver Dashboard</a></p>
+    </div>
+
+    <!-- Admin Section -->
+    <div id="admin-content" class="hidden section-box">
+      <h2>Welcome, Admin!</h2>
+      <p>You have successfully logged in as an admin.</p>
+      <p><a href="admin_dashboard.html" target="_blank">Go to Admin Dashboard</a></p>
+    </div>
+  </div>
+
+  <div class="ad-space">
+    Advertisement Area (20%)
+  </div>
+</div>
+
+<!-- Student Login Modal -->
+<div id="studentModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('studentModal')">&times;</span>
+    <h3>Student Login</h3>
+    <input type="text" id="studentId" placeholder="Student ID" />
+    <input type="password" id="studentPw" placeholder="Password" />
+    <button onclick="loginStudent()">Login</button>
+  </div>
+</div>
+
+<!-- Driver Login Modal -->
+<div id="driverModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('driverModal')">&times;</span>
+    <h3>Driver Login</h3>
+    <input type="text" id="driverId" placeholder="Driver ID" />
+    <input type="password" id="driverPw" placeholder="Password" />
+    <button onclick="loginDriver()">Login</button>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div id="adminModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('adminModal')">&times;</span>
+    <h3>Admin Login</h3>
+    <input type="text" id="adminId" placeholder="Admin ID" />
+    <input type="password" id="adminPw" placeholder="Password" />
+    <button onclick="loginAdmin()">Login</button>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById(id).style.display = "block";
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+  }
+
+  function loginStudent() {
+    const id = document.getElementById("studentId").value.trim();
+    const pw = document.getElementById("studentPw").value.trim();
+    if (id === "student123" && pw === "password") {
+      closeModal('studentModal');
+      document.getElementById("login-buttons").style.display = "none";
+      document.getElementById("student-content").classList.remove("hidden");
+    } else {
+      alert("Invalid Student ID or Password");
+    }
+  }
+
+  function loginDriver() {
+    const id = document.getElementById("driverId").value.trim();
+    const pw = document.getElementById("driverPw").value.trim();
+    if (id === "driver123" && pw === "password") {
+      closeModal('driverModal');
+      document.getElementById("login-buttons").style.display = "none";
+      document.getElementById("driver-content").classList.remove("hidden");
+    } else {
+      alert("Invalid Driver ID or Password");
+    }
+  }
+
+  function loginAdmin() {
+    const id = document.getElementById("adminId").value.trim();
+    const pw = document.getElementById("adminPw").value.trim();
+    if (id === "admin123" && pw === "password") {
+      closeModal('adminModal');
+      document.getElementById("login-buttons").style.display = "none";
+      document.getElementById("admin-content").classList.remove("hidden");
+    } else {
+      alert("Invalid Admin ID or Password");
+    }
+  }
+
+  window.onclick = function(event) {
+    const modals = ["studentModal", "driverModal", "adminModal"];
+    modals.forEach(id => {
+      const modal = document.getElementById(id);
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  };
+</script>
+
+</body>
+</html>

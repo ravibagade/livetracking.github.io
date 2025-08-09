@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Vehicle Tracker Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      margin-top: 80px;
+    }
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      background: #007BFF;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .dashboard {
+      display: none;
+      margin-top: 40px;
+      text-align: left;
+      padding: 20px;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+    th {
+      background: #eee;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Vehicle Tracking System</h1>
+    <p>Select your role:</p>
+    <button onclick="login('student')">Student</button>
+    <button onclick="login('driver')">Driver</button>
+    <button onclick="login('admin')">Admin</button>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="dashboard" id="adminDashboard">
+    <h2>Admin Dashboard</h2>
+    <button onclick="openMasterMap()">View Master Map</button>
+    
+    <h3>Drivers & Vehicles</h3>
+    <table>
+      <tr>
+        <th>Vehicle No.</th>
+        <th>Driver Name</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>KA25AB1234</td>
+        <td>Ravi Kumar</td>
+        <td>Online</td>
+      </tr>
+      <tr>
+        <td>KA25CD5678</td>
+        <td>Manoj Patil</td>
+        <td>Offline</td>
+      </tr>
+    </table>
+
+    <h3>Add New Vehicle/Driver</h3>
+    <form onsubmit="event.preventDefault(); alert('New vehicle added (placeholder)');">
+      <input type="text" placeholder="Vehicle Number" required>
+      <input type="text" placeholder="Driver Name" required>
+      <button type="submit">Add</button>
+    </form>
+  </div>
+
+  <script>
+    function login(role) {
+      if (role === 'admin') {
+        document.querySelector('.container').style.display = 'none';
+        document.getElementById('adminDashboard').style.display = 'block';
+      } else if (role === 'driver') {
+        window.location.href = 'driver_tracker.html'; // Driver page
+      } else if (role === 'student') {
+        window.location.href = 'student_view.html'; // Student page
+      }
+    }
+
+    function openMasterMap() {
+      window.location.href = 'master_map.html'; // Master map showing all vehicles
+    }
+  </script>
+
+</body>
+</html>
